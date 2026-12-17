@@ -10,6 +10,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-geist-pixel);
+  --color-line: #242424;
+  --color-ember: #f0875a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +26,41 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* An invisible native range laid over a drawn timeline. Its thumb is 1rem wide. */
+.scrubber {
+  appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+}
+.scrubber::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The Long Play: the record turns while a film plays. */
+@keyframes lp-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.lp-spin {
+  animation: lp-spin 14s linear infinite;
+}
+/* The page stays put behind the open film. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+/* Where the scroll timeline has room to show, it replaces the browser's own scrollbar. */
+@media (min-width: 71rem) {
+  html:has([data-scroll-timeline]) {
+    scrollbar-width: none;
+  }
 }
